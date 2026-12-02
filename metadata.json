@@ -1,0 +1,6 @@
+{
+  "name": "КОЛЯСА ІНДАСТРІС — DEF-NET",
+  "description": "Мережецентричні оборонні технології: інтерактивна тактична візуалізація доменів Космос, Повітря, Суходіл (НРК), Вода та РЕБ/РЕР.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

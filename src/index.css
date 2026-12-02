@@ -1,0 +1,554 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mm14-olive: #4A5335;
+  --color-mm14-darkolive: #383F28;
+  --color-mm14-khaki: #5B6743;
+  --color-mm14-coyote: #948356;
+  --color-mm14-sand: #C2B280;
+  --color-mm14-lightsand: #DFD5BE;
+  --color-mm14-earth: #2B271D;
+  --color-mm14-darkbg: #111510;
+  --color-mm14-slate: #161B14;
+  --color-mm14-beacon: #82C974;
+  --color-mm14-radar: #4DD2FF;
+  --color-mm14-amber: #E8C872;
+
+  --font-chakra: "Chakra Petch", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-syne: "Syne", sans-serif;
+}
+
+html,
+body {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0E120D;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tactical-canvas-bg {
+  background: linear-gradient(
+    180deg,
+    #02040a 0%,
+    #081429 15%,
+    #1c568e 24%,
+    #3d87c7 52%,
+    #74b8e6 74%,
+    #141b11 82%,
+    #090d08 100%
+  );
+}
+
+.pixel-matrix-pattern {
+  background-image:
+    linear-gradient(to right, rgba(194, 178, 128, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(194, 178, 128, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.signal-beam {
+  stroke-dasharray: 6 8;
+  animation: uplinkStream 1.6s linear infinite;
+}
+.signal-beam-fast {
+  stroke-dasharray: 4 6;
+  animation: uplinkStream 0.9s linear infinite;
+}
+@keyframes uplinkStream {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rerBearingScan {
+  0% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(24deg);
+  }
+  100% {
+    transform: rotate(-28deg);
+  }
+}
+.rer-bearing-scan {
+  transform-origin: 950px 640px;
+  animation: rerBearingScan 9s ease-in-out infinite;
+}
+
+@keyframes scaleWavePulse {
+  0% {
+    transform: scale(0.18);
+    opacity: 0.78;
+  }
+  65% {
+    transform: scale(0.75);
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+.rer-head-pulse,
+.rer-wave-1,
+.rer-wave-2,
+.rer-wave-3,
+.reb-pulse-1,
+.reb-pulse-2,
+.reb-pulse-3,
+svg .animate-ping,
+svg .animate-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rer-head-pulse {
+  animation: scaleWavePulse 2.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.rer-wave-1 {
+  animation: scaleWavePulse 3.6s linear infinite;
+}
+.rer-wave-2 {
+  animation: scaleWavePulse 3.6s linear -1.2s infinite;
+}
+.rer-wave-3 {
+  animation: scaleWavePulse 3.6s linear -2.4s infinite;
+}
+
+.reb-pulse-1 {
+  animation: scaleWavePulse 2.9s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+.reb-pulse-2 {
+  animation: scaleWavePulse 2.9s cubic-bezier(0.2, 0.8, 0.2, 1) -0.95s infinite;
+}
+.reb-pulse-3 {
+  animation: scaleWavePulse 2.9s cubic-bezier(0.2, 0.8, 0.2, 1) -1.9s infinite;
+}
+
+@keyframes waterRipple {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.water-line {
+  animation: waterRipple 9s ease-in-out infinite;
+}
+
+@keyframes waterSwellDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, 1.5px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.water-swell-slow {
+  animation: waterSwellDrift 13s ease-in-out infinite;
+}
+
+@keyframes rotorSpin {
+  0% {
+    transform: scaleX(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scaleX(0.22);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.82;
+  }
+}
+.rotor-blade {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rotorSpin 0.18s linear infinite;
+}
+
+@keyframes turretElevation {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-3.5deg);
+  }
+  70% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.shablya-turret-aim {
+  transform-origin: 238px 688px;
+  animation: turretElevation 6s ease-in-out infinite;
+}
+
+@keyframes wheelRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.wheel-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelRotate 6.5s linear infinite;
+}
+
+.omni-drive-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelRotate 3.4s linear infinite;
+}
+
+@keyframes sapperSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+.ugv-sapper-work {
+  transform-origin: 672px 750px;
+  animation: sapperSweep 5s ease-in-out infinite;
+}
+
+@keyframes k1EnginePulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.k1-engine-pulse {
+  animation: k1EnginePulse 0.9s ease-in-out infinite;
+}
+
+[data-moving="0"] .wheel-spin,
+[data-moving="0"] .omni-drive-spin {
+  animation-play-state: paused;
+}
+[data-moving="1"] .ugv-sapper-work {
+  animation-play-state: paused;
+}
+
+#scene-svg stop {
+  transition: stop-color 0.55s ease, stop-opacity 0.55s ease;
+}
+
+@media (pointer: coarse), (max-width: 1023px) {
+  #scene-svg stop {
+    transition: none !important;
+  }
+  .rotor-blade {
+    animation-duration: 0.28s;
+  }
+}
+
+@keyframes rainFallFast {
+  0% {
+    transform: translate3d(0, -140px, 0);
+  }
+  100% {
+    transform: translate3d(-46px, 210px, 0);
+  }
+}
+.weather-rain-1 {
+  animation: rainFallFast 0.7s linear infinite;
+}
+.weather-rain-2 {
+  animation: rainFallFast 0.95s linear -0.35s infinite;
+}
+
+@keyframes snowDriftFall {
+  0% {
+    transform: translate3d(-10px, -110px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 45px, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 200px, 0);
+  }
+}
+.weather-snow-1 {
+  animation: snowDriftFall 6.4s linear infinite;
+}
+.weather-snow-2 {
+  animation: snowDriftFall 8.8s linear -3.1s infinite;
+}
+
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-24px, 0, 0);
+  }
+  50% {
+    transform: translate3d(26px, -4px, 0);
+  }
+  100% {
+    transform: translate3d(-24px, 0, 0);
+  }
+}
+.weather-fog-1 {
+  animation: fogDriftSlow 20s ease-in-out infinite;
+}
+.weather-fog-2 {
+  animation: fogDriftSlow 26s ease-in-out infinite reverse;
+}
+
+@keyframes stormFlash {
+  0%,
+  84%,
+  88%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 0.28;
+  }
+  89% {
+    opacity: 0.18;
+  }
+}
+.weather-storm-flash {
+  animation: stormFlash 8.5s linear infinite;
+}
+
+@keyframes starTwinkleSoft {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+.star-twinkle-1,
+.star-twinkle-2,
+.star-twinkle-3,
+.star-twinkle-4 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.star-twinkle-1 {
+  animation: starTwinkleSoft 3.4s ease-in-out -0.6s infinite;
+}
+.star-twinkle-2 {
+  animation: starTwinkleSoft 4.8s ease-in-out -2.1s infinite;
+}
+.star-twinkle-3 {
+  animation: starTwinkleSoft 5.9s ease-in-out -3.8s infinite;
+}
+.star-twinkle-4 {
+  animation: starTwinkleSoft 4.1s ease-in-out -1.5s infinite;
+}
+
+@keyframes shootingStarSweepA {
+  0%,
+  89% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  91% {
+    opacity: 0.95;
+  }
+  96% {
+    opacity: 0.72;
+  }
+  99%,
+  100% {
+    opacity: 0;
+    transform: translate3d(340px, 78px, 0);
+  }
+}
+
+@keyframes shootingStarSweepB {
+  0%,
+  90% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  92% {
+    opacity: 0.9;
+  }
+  97% {
+    opacity: 0.6;
+  }
+  99.5%,
+  100% {
+    opacity: 0;
+    transform: translate3d(-310px, 64px, 0);
+  }
+}
+
+.shooting-star-1 {
+  animation: shootingStarSweepA 13s cubic-bezier(0.25, 0.8, 0.4, 1) -3.4s infinite;
+}
+.shooting-star-2 {
+  animation: shootingStarSweepB 19s cubic-bezier(0.25, 0.8, 0.4, 1) -9.7s infinite;
+}
+.shooting-star-3 {
+  animation: shootingStarSweepA 23s cubic-bezier(0.25, 0.8, 0.4, 1) -14.2s infinite;
+}
+.shooting-star-4 {
+  animation: shootingStarSweepB 31s cubic-bezier(0.25, 0.8, 0.4, 1) -21.5s infinite;
+}
+
+@keyframes cloudDriftLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(2200px, 0, 0);
+  }
+}
+
+.sky-cloud-drift-slow {
+  animation: cloudDriftLoop 105s linear infinite;
+}
+.sky-cloud-drift-mid {
+  animation: cloudDriftLoop 72s linear -24s infinite;
+}
+.sky-cloud-drift-fast {
+  animation: cloudDriftLoop 48s linear -12s infinite;
+}
+
+@keyframes collapseCueGlow {
+  0% {
+    background-color: #4A5335;
+    color: #FFFFFF;
+    border-color: #82C974;
+    box-shadow: 0 0 14px rgba(130, 201, 116, 0.85);
+    transform: scale(1.16);
+  }
+  100% {
+    background-color: #141A11;
+    color: #C2B280;
+    border-color: rgba(91, 103, 67, 0.6);
+    box-shadow: none;
+    transform: scale(1);
+  }
+}
+.collapse-btn-cue {
+  animation: collapseCueGlow 0.55s ease-out forwards;
+}
+
+.tactical-asset {
+  cursor: pointer;
+}
+.tactical-asset:hover rect[rx="2"],
+.tactical-asset-selected rect[rx="2"] {
+  stroke: #82C974;
+  stroke-width: 1.5;
+}
+
+.tactical-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: #C2B280;
+  pointer-events: none;
+}
+
+@keyframes binaryShift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.binary-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: binaryShift 12s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-beam,
+  .signal-beam-fast,
+  .rer-bearing-scan,
+  .rer-head-pulse,
+  .rer-wave-1,
+  .rer-wave-2,
+  .rer-wave-3,
+  .reb-pulse-1,
+  .reb-pulse-2,
+  .reb-pulse-3,
+  .water-line,
+  .water-swell-slow,
+  .rotor-blade,
+  .shablya-turret-aim,
+  .wheel-spin,
+  .omni-drive-spin,
+  .ugv-sapper-work,
+  .k1-engine-pulse,
+  .binary-marquee-track,
+  .weather-rain-1,
+  .weather-rain-2,
+  .weather-snow-1,
+  .weather-snow-2,
+  .weather-fog-1,
+  .weather-fog-2,
+  .weather-storm-flash,
+  .star-twinkle-1,
+  .star-twinkle-2,
+  .star-twinkle-3,
+  .star-twinkle-4,
+  .shooting-star-1,
+  .shooting-star-2,
+  .shooting-star-3,
+  .shooting-star-4,
+  .sky-cloud-drift-slow,
+  .sky-cloud-drift-mid,
+  .sky-cloud-drift-fast {
+    animation: none !important;
+  }
+}
